@@ -9,8 +9,8 @@ GitHub Actions（每天 07:00 北京时间自动跑）
    └─ 抓取信源 → DeepSeek 打分筛选 → 生成中文简报
         └─ 写入 docs/_posts/ 和 data/summaries/，提交回 main
              └─ site/build.py 生成静态站点
-                  └─ 推送到 gh-pages 分支
-                       └─ Cloudflare Pages 把它发布到 ai.trycraft.uk
+                  └─ wrangler 直接上传到 Cloudflare Pages
+                       └─ 发布到 ai.trycraft.uk
 ```
 
 没有服务器需要维护，也不用装任何东西。整条链路里你只需要动两处：
@@ -22,23 +22,20 @@ GitHub Actions（每天 07:00 北京时间自动跑）
 
 改完 push 到 `main`，站点会自动重新构建发布。
 
-## 首次部署步骤
+## 已经配好的东西
 
-1. **加 DeepSeek Key**：仓库 → Settings → Secrets and variables → Actions → New repository secret
-   - Name：`DEEPSEEK_API_KEY`
-   - Value：你的 DeepSeek API Key
+- Cloudflare Pages 项目 `horizon`，自定义域 `ai.trycraft.uk`
+- GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`
 
-2. **手动跑第一轮**：仓库 → Actions → Horizon Daily → Run workflow
-   第一次跑完，站点就有内容了。
+## 只剩一步：加 DeepSeek Key
 
-3. **Cloudflare Pages**：Workers & Pages → Create → Pages → Connect to Git → 选这个仓库
-   - Framework preset：`None`
-   - Build command：**留空**
-   - Build output directory：`/`
-   - Production branch：`gh-pages`
+仓库 → Settings → Secrets and variables → Actions → New repository secret
 
-4. **绑定域名**：Pages 项目 → Custom domains → Add `ai.trycraft.uk`
-   Cloudflare 会自动加好 DNS 记录和 HTTPS 证书。
+- Name：`DEEPSEEK_API_KEY`
+- Value：你的 DeepSeek API Key
+
+加完去 Actions → Horizon Daily → Run workflow 手动跑第一次，站点就有内容了。
+之后每天早上 7 点会自动更新。
 
 ## 常用操作
 
