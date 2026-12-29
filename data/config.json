@@ -15,7 +15,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       },
       "tech-blog": {
@@ -119,7 +119,7 @@
       },
       {
         "name": "36氪",
-        "url": "https://36kr.com/feed",
+        "url": "https://www.36kr.com/feed",
         "enabled": true,
         "category": "china-tech",
         "profile": "tech-news"
@@ -140,7 +140,7 @@
       }
     ],
     "reddit": {
-      "enabled": true,
+      "enabled": false,
       "subreddits": [
         {
           "subreddit": "MachineLearning",
