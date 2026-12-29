@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>归档 · Horizon</title>
+<meta name="description" content="归档">
+<link rel="canonical" href="https://ai.trycraft.uk/archive/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="/feed-zh.xml">
+<link rel="stylesheet" href="/assets/style.css?v=cddee9efed">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('horizon-theme');
+    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Horizon">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 24h28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M7 24a9 9 0 0 1 18 0z" fill="currentColor"/>
+      <path d="M16 6v3.4M7.4 10.4l2.4 2.4M24.6 10.4l-2.4 2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span class="brand__name">Horizon</span>
+  </a>
+
+  <div class="topbar__date">
+    <span class="topbar__day"></span>
+    <span class="topbar__weekday"></span>
+    <a class="topbar__archive" href="/archive/">归档</a>
+  </div>
+
+  <div class="topbar__actions">
+    <a class="iconbtn" href="" title="前一天" aria-label="前一天" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="iconbtn" href="" title="后一天" aria-label="后一天" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    
+    <button class="iconbtn" type="button" id="search-open" title="搜索" aria-label="搜索">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="iconbtn" type="button" id="theme-toggle" title="切换深浅色" aria-label="切换深浅色">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7l1.7-1.7M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout layout--solo">
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar__close" type="button" id="toc-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    
+  </aside>
+  <main class="content" id="main"><div class="archive">
+  <header class="archive__head">
+    <h1>归档</h1>
+  </header>
+  <p class="empty">还没有简报<br><span>流水线跑完第一轮后，这里就会出现内容。</span></p>
+</div>
+</main>
+</div>
+
+<footer class="footer">
+  <p>由 Horizon 自动生成 · <a href="https://github.com/truckerjjjj-hash/Horizon" target="_blank" rel="noopener">Horizon</a> · <a href="/feed-zh.xml">RSS 订阅</a></p>
+</footer>
+
+<button class="fab" type="button" id="toc-open" aria-label="打开目录" aria-controls="sidebar" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+</button>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="搜索"
+     data-empty="没有找到匹配的内容" data-hint="输入关键词开始搜索" data-results="条结果">
+  <div class="search__panel">
+    <div class="search__head">
+      <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search__input" id="search-input" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false">
+      <button class="search__close" type="button" id="search-close" aria-label="关闭">Esc</button>
+    </div>
+    <div class="search__results" id="search-results"></div>
+  </div>
+</div>
+
+<script src="/assets/app.js?v=0b93a060be" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Horizon (ZH)</title>
+  <link>https://ai.trycraft.uk/</link>
+  <description>Horizon</description>
+  <atom:link href="https://ai.trycraft.uk/feed-zh.xml" rel="self" type="application/rss+xml"/>
+  <language>zh</language>
+
+</channel>
+</rss>
