@@ -36,10 +36,10 @@ ENV/
 # Environment variables
 .env
 
-# Data files (keep structure, ignore content)
-data/config.json
+# Data files
+# config.json, summaries/ and docs/_posts/ are intentionally committed:
+# the GitHub Actions pipeline rebuilds the whole site from them on every run.
 data/seen.json
-data/summaries/*.md
 data/subscribers.json
 data/mcp.secrets.json
 data/mcp-secrets.json
@@ -47,8 +47,10 @@ data/mcp-runs/
 data/x_cookies_*.json
 data/wechat_session.json
 
-docs/_posts/*.md
 docs/lang-index/
+
+# Built site
+_site/
 
 # Logs
 logs/*.log
